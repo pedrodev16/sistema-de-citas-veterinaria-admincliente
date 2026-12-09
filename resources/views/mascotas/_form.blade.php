@@ -1,0 +1,6 @@
+@csrf
+<div class="mb-3"><label class="form-label">Nombre</label><input class="form-control" name="nombre" maxlength="100" value="{{ old('nombre', $mascota->nombre ?? '') }}" required></div>
+<div class="row"><div class="col-md-6 mb-3"><label class="form-label">Especie</label><input class="form-control" name="especie" maxlength="80" placeholder="Perro, gato…" value="{{ old('especie', $mascota->especie ?? '') }}" required></div><div class="col-md-6 mb-3"><label class="form-label">Raza</label><input class="form-control" name="raza" maxlength="100" value="{{ old('raza', $mascota->raza ?? '') }}"></div></div>
+<div class="mb-3"><label class="form-label">Fecha de nacimiento (opcional)</label><input class="form-control" type="date" name="fecha_nacimiento" max="{{ now()->toDateString() }}" value="{{ old('fecha_nacimiento', isset($mascota->fecha_nacimiento) ? $mascota->fecha_nacimiento->format('Y-m-d') : '') }}"></div>
+<div class="mb-3"><label class="form-label">Notas médicas o cuidados</label><textarea class="form-control" name="notas" maxlength="2000" rows="3">{{ old('notas', $mascota->notas ?? '') }}</textarea></div>
+<button class="btn btn-success">{{ $submit }}</button> <a class="btn btn-outline-secondary" href="{{ route('mascotas.index') }}">Cancelar</a>
